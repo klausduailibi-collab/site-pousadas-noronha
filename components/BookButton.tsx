@@ -39,18 +39,18 @@ export default function BookButton({ lang, pousada, className, children }: { lan
 
   const base = () => ({ pousada: chosen, lang, page: location.pathname, ...attribution() });
   const track = (type: string, channel = "") => {
-    send("/api/track", { type, channel, ...base() });
+    send("/api/track/", { type, channel, ...base() });
     try { (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "booking_click", kind: channel, pousada: chosen }); } catch {}
   };
 
-  const open = () => { setChosen(pousada); setStep("choose"); ref.current?.showModal(); send("/api/track", { type: "booking_open", ...base(), pousada }); };
+  const open = () => { setChosen(pousada); setStep("choose"); ref.current?.showModal(); send("/api/track/", { type: "booking_open", ...base(), pousada }); };
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!chosen) return;
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) || "").trim();
-    send("/api/lead", { ...base(), name: v("name"), phone: v("phone"), checkin: v("checkin"), checkout: v("checkout"), guests: v("guests"), website: v("website") });
+    send("/api/lead/", { ...base(), name: v("name"), phone: v("phone"), checkin: v("checkin"), checkout: v("checkout"), guests: v("guests"), website: v("website") });
     track("booking_whatsapp", "whatsapp");
     window.open(whatsappUrl(t.waFull(POUSADAS[chosen].name, v("name"), fmt(v("checkin"), lang), fmt(v("checkout"), lang), v("guests"))), "_blank", "noopener");
     ref.current?.close();
