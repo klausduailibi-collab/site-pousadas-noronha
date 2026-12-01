@@ -44,7 +44,8 @@ async function login(user: string, pass: string) {
     const hit = after.match(/https?:\/\/cloud\d+\.hotelflow\.com\.br/);
     base = hit?.[0] || process.env.HF_HOST || "https://cloud41.hotelflow.com.br";
   }
-  console.log(`[central] HotelFlow: login ok, terminou em ${new URL(url).host}, usando ${base}`);
+  const title = (after.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "").replace(/\s+/g, " ").trim();
+  console.log(`[central] HotelFlow: login ok, terminou em ${url.replace(/\?.*/, "")} ("${title}"), usando ${base}`);
   return { jar, base };
 }
 
@@ -57,7 +58,11 @@ export async function syncHotelflow(pousada: "cordel" | "praia") {
   if (!user || !pass) return { pousada, skipped: true, saved: 0 };
   const { jar, base } = await login(user, pass);
   // abre a tela do relatório antes (o HotelFlow monta o contexto do hotel na sessão)
-  await (await go(jar, `${base}/reports/booking_report/?report_type=checkin`)).res.text();
+  const rp = await go(jar, `${base}/reports/booking_report/?report_type=checkin`);
+  const rpt = await rp.res.text();
+  console.log(`[central] HotelFlow ${pousada}: tela do relatório ${rp.res.status} em ${rp.url.replace(/\?.*/, "")} ("${(rpt.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "").replace(/\s+/g, " ").trim()}")`);
+  const apiHint = rpt.match(/["'`](\/api\/v\d\/[a-z_\/]+)/g);
+  if (apiHint) console.log(`[central] HotelFlow ${pousada}: APIs citadas na tela: ${[...new Set(apiHint)].slice(0, 8).join(" ")}`);
 
   // nomes dos quartos (room_uuid → nome)
   const rooms = new Map<string, string>();
