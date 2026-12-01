@@ -79,10 +79,10 @@ h3 { font-size: 1.55rem; }
 .hero-card { position: relative; margin: 0 24px 56px; max-width: 640px; }
 @media (min-width: 900px) { .hero-card { margin-left: max(24px, calc((100vw - var(--wrap)) / 2 + 24px)); margin-bottom: 88px; } }
 .hero-card h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 400; margin-bottom: .3em; text-shadow: 0 1px 24px rgba(0,0,0,.25); }
-.hero-card p { margin: 0 0 28px; font-size: 1.2rem; max-width: 50ch; color: rgba(255,255,255,.92); }
-.hero-card .btn { background: #fff; color: var(--mar); border-color: #fff; }
-.hero-card .btn:hover { background: var(--cal); }
-@media (max-width: 900px) { .hero-card { margin-bottom: 36px; } .hero-card p { font-size: 1.05rem; } }
+.hero-card > p { margin: 0 0 28px; font-size: 1.2rem; max-width: 50ch; color: rgba(255,255,255,.92); }
+.hero-card > .btn { background: #fff; color: var(--mar); border-color: #fff; }
+.hero-card > .btn:hover { background: var(--cal); }
+@media (max-width: 900px) { .hero-card { margin-bottom: 36px; } .hero-card > p { font-size: 1.05rem; } }
 
 /* Duas pousadas */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 40px; }
@@ -174,3 +174,18 @@ h3 { font-size: 1.55rem; }
 .book-close { justify-self: end; background: none; border: 0; font: inherit; font-size: .95rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Formulário do pedido */
+button.book-opt { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.book-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.book-form p { grid-column: 1 / -1; margin: 0; }
+.book-form label { display: grid; gap: 4px; font-size: .92rem; color: var(--muted); }
+.book-form input { font: inherit; font-size: 1rem; color: var(--tinta); padding: 11px 12px; border: 1px solid var(--linha); border-radius: var(--r); background: #fff; width: 100%; }
+.book-form input:focus { border-color: var(--mar); outline: none; }
+.f-full { grid-column: 1 / -1; }
+.book-form .btn { width: 100%; text-align: center; margin-top: 4px; }
+.book-skip { font-size: .95rem; color: var(--muted); text-align: center; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 480px) { .book-in { padding: 24px 20px; gap: 14px; } .book-in h2 { font-size: 1.6rem; } }
+.book-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
+.book-dialog { text-shadow: none; }
