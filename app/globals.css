@@ -217,3 +217,10 @@ button.book-opt { font: inherit; text-align: left; cursor: pointer; width: 100%;
 .info-t { font-size: 1.25rem; margin: 28px 0 8px; }
 .info { margin: 0 0 24px; padding-left: 1.1em; color: #3a403f; }
 .info li { margin: 2px 0; }
+.faq { margin-top: 56px; }
+.faq details { border-top: 1px solid var(--linha); padding: 16px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--linha); }
+.faq summary { cursor: pointer; font-family: var(--f-display), serif; font-size: 1.25rem; }
+.faq details p { margin: 10px 0 0; }
+.sources { margin-top: 40px; font-size: .98rem; color: var(--muted); }
+.sources h2 { font-size: 1.2rem; }

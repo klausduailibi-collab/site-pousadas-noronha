@@ -38,7 +38,20 @@ export function PostView({ post }: { post: Post }) {
     datePublished: post.date, dateModified: post.modified, inLanguage: "pt-BR",
     image: post.cover ? `${SITE_URL}${post.cover}-1600.webp` : undefined,
     mainEntityOfPage: `${SITE_URL}/${post.slug}/`,
-    publisher: { "@type": "Organization", name: "Pousada Estrela Cordel" },
+    author: post.reviewedBy ? { "@type": "Person", name: post.reviewedBy } : { "@type": "Organization", name: "Pousadas Estrela Cordel e Estrela Praia" },
+    publisher: { "@type": "Organization", name: "Pousadas Estrela Cordel e Estrela Praia", url: SITE_URL },
+  };
+  const faqLd = post.faq?.length ? {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: post.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  } : null;
+  const crumbs = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog/` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/${post.slug}/` },
+    ],
   };
   return (
     <>
@@ -46,9 +59,30 @@ export function PostView({ post }: { post: Post }) {
       <main className="wrap article">
         <p><Link href="/blog/" className="link">{t.postBack}</Link></p>
         <h1 className="h1">{post.title}</h1>
-        <p className="muted">{fmt(post.date)}</p>
+        <p className="muted">
+          {fmt(post.date)}
+          {post.modified && post.modified.slice(0, 10) !== post.date.slice(0, 10) && <> · atualizado em {fmt(post.modified.slice(0, 10))}</>}
+          {post.reviewedBy && <> · revisado por {post.reviewedBy}</>}
+        </p>
         {post.cover && <Pic name={post.cover.replace("/img/", "")} alt={post.coverAlt || post.title} priority sizes="(max-width: 800px) 100vw, 760px" className="cover" />}
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+        {post.faq?.length ? (
+          <section className="faq">
+            <h2 className="h2">Perguntas frequentes</h2>
+            {post.faq.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        ) : null}
+        {post.sources?.length ? (
+          <section className="sources">
+            <h2>Fontes</h2>
+            <ul>{post.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>
+          </section>
+        ) : null}
         <aside className="post-cta">
           <p>{t.postCta}</p>
           <BookButton lang="pt" className="btn">{t.heroCta}</BookButton>
@@ -56,6 +90,8 @@ export function PostView({ post }: { post: Post }) {
       </main>
       <Footer lang="pt" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
     </>
   );
 }
