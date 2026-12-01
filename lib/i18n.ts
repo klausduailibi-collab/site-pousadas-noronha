@@ -35,7 +35,7 @@ export const ROOMS: Room[] = [
     img: "suite-standard-dpl-1",
     gallery: ["suite-standard-dpl-2", "suite-standard-dpl-3", "suite-standard-dpl-4"],
     pousada: "cordel",
-    priceFrom: 440,
+    priceFrom: 550,
     name: { pt: "Suíte Standard DPL", en: "Standard Suite DPL", es: "Suite Estándar DPL" },
     text: {
       pt: "Para casais que querem viver Noronha com conforto e tranquilidade. Cama de casal, ambiente climatizado e o essencial para descansar entre um passeio e outro.",
@@ -51,7 +51,7 @@ export const ROOMS: Room[] = [
     img: "suite-standard-t-1",
     gallery: ["suite-standard-t-2", "suite-standard-t-3", "suite-standard-t-4"],
     pousada: "cordel",
-    priceFrom: 440,
+    priceFrom: 550,
     name: { pt: "Suíte Standard T", en: "Standard Suite T", es: "Suite Estándar T" },
     text: {
       pt: "Para amigos, famílias pequenas ou quem viaja em três. Ambiente climatizado com tudo o que você precisa depois de um dia de praias e trilhas.",
@@ -88,6 +88,7 @@ export const PRAIA_ROOMS: Room[] = [
   {
     id: "praia-duplo",
     pousada: "praia",
+    priceFrom: 550,
     img: "praia-quarto-duplo-01",
     gallery: ["praia-quarto-duplo-02", "praia-quarto-duplo-03"],
     name: { pt: "Quarto Duplo", en: "Double Room", es: "Habitación Doble" },
@@ -103,6 +104,7 @@ export const PRAIA_ROOMS: Room[] = [
   {
     id: "praia-triplo",
     pousada: "praia",
+    priceFrom: 550,
     img: "praia-quarto-triplo-01",
     gallery: ["praia-quarto-triplo-02", "praia-quarto-triplo-03", "praia-quarto-triplo-04", "praia-quarto-triplo-05", "praia-quarto-triplo-06"],
     name: { pt: "Quarto Triplo", en: "Triple Room", es: "Habitación Triple" },
@@ -118,6 +120,7 @@ export const PRAIA_ROOMS: Room[] = [
   {
     id: "praia-quadruplo",
     pousada: "praia",
+    priceFrom: 550,
     img: "praia-quarto-quadruplo-01",
     gallery: ["praia-quarto-quadruplo-02", "praia-quarto-quadruplo-03", "praia-quarto-quadruplo-04"],
     name: { pt: "Quarto Quádruplo", en: "Quadruple Room", es: "Habitación Cuádruple" },
