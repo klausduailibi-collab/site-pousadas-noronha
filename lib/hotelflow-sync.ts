@@ -56,6 +56,8 @@ export async function syncHotelflow(pousada: "cordel" | "praia") {
   const pass = process.env[pousada === "cordel" ? "HF_CORDEL_PASS" : "HF_PRAIA_PASS"];
   if (!user || !pass) return { pousada, skipped: true, saved: 0 };
   const { jar, base } = await login(user, pass);
+  // abre a tela do relatório antes (o HotelFlow monta o contexto do hotel na sessão)
+  await (await go(jar, `${base}/reports/booking_report/?report_type=checkin`)).res.text();
 
   // nomes dos quartos (room_uuid → nome)
   const rooms = new Map<string, string>();
@@ -71,9 +73,12 @@ export async function syncHotelflow(pousada: "cordel" | "praia") {
   let saved = 0;
   for (const code of Object.keys(STATUS)) {
     for (let page = 1; page <= 30; page++) {
-      const url = `${base}/api/v1/booking_list_report/?filter_status=${code}&date_type=start_date&start_date=${d(-60)}&end_date=${d(365)}&paginate=true&type=&page=${page}`;
-      const { res } = await go(jar, url, { headers: { accept: "application/json", "x-requested-with": "XMLHttpRequest" } });
-      if (!res.ok) throw new Error(`HotelFlow respondeu ${res.status} no relatório (${new URL(url).host})`);
+      const url = `${base}/api/v1/booking_list_report/?filter_status=${code}&date_type=start_date&start_date=${d(-60)}&end_date=${d(365)}&paginate=true&type=&page=${page}&username=${encodeURIComponent(user)}`;
+      const { res, url: final } = await go(jar, url, { headers: { accept: "application/json", "x-requested-with": "XMLHttpRequest", referer: `${base}/reports/booking_report/?report_type=checkin` } });
+      if (!res.ok) {
+        const t = (await res.text()).replace(/\s+/g, " ").slice(0, 160);
+        throw new Error(`HotelFlow respondeu ${res.status} no relatório (${new URL(final).host}${new URL(final).pathname}): ${t}`);
+      }
       const j = await res.json() as { reservation_list: Raw[]; total_pages?: number };
       for (const b of j.reservation_list || []) {
         if (!b.booking_number) continue;
