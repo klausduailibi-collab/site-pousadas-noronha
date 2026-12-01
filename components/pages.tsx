@@ -77,6 +77,13 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="rooms">{ROOMS.map((r) => <RoomCard key={r.id} lang={lang} room={r} />)}</div>
         </section>
 
+        <section className="wrap section">
+          <h2 className="h2">{t.praiaRoomsTitle}</h2>
+          <p className="lead">{t.praiaIntro}</p>
+          <div className="rooms">{PRAIA_ROOMS.map((r) => <RoomCard key={r.id} lang={lang} room={r} />)}</div>
+          <p><Link href={t.paths.praia} className="link">{t.seePraia}</Link></p>
+        </section>
+
         <section className="wrap section split">
           <Pic name="galeria-7" alt="Salão do café da manhã da Pousada Estrela Cordel" sizes="(max-width: 800px) 100vw, 50vw" />
           <div>

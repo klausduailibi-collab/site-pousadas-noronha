@@ -19,18 +19,18 @@ export function Pic({ name, alt, sizes = "100vw", priority = false, className }:
   );
 }
 
-/** Faixa inspirada nas xilogravuras do cordel: estrelas e serrilhado. */
+/** Assinatura discreta: fio fino com estrelas do cordel. */
 export function CordelBand() {
   return (
     <div className="band" aria-hidden="true">
-      <svg width="100%" height="28">
+      <svg width="100%" height="18">
         <defs>
-          <pattern id="cordel" width="56" height="28" patternUnits="userSpaceOnUse">
-            <path d="M0 28 L7 20 L14 28 L21 20 L28 28 L35 20 L42 28 L49 20 L56 28 Z" fill="currentColor" />
-            <path d="M28 2 l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor" />
+          <pattern id="cordel" width="96" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 9 H40 M56 9 H96" stroke="currentColor" strokeWidth="1" />
+            <path d="M48 3.5l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="currentColor" />
           </pattern>
         </defs>
-        <rect width="100%" height="28" fill="url(#cordel)" />
+        <rect width="100%" height="18" fill="url(#cordel)" />
       </svg>
     </div>
   );
