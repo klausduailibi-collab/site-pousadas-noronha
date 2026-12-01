@@ -38,7 +38,14 @@ async function login(user: string, pass: string) {
   const { res, url } = await go(jar, LOGIN, { method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded", referer: LOGIN } });
   const after = await res.text();
   if (/accounts\/login/.test(url) || /id_password/.test(after)) throw new Error("Login recusado pelo HotelFlow (usuário/senha, 2FA ou Geo-Fence)");
-  return { jar, base: new URL(url).origin };
+  // A conta fica num servidor "cloudNN"; o login pode terminar em app.hotelflow sem redirecionar até lá.
+  let base = new URL(url).origin;
+  if (!/cloud\d+\./.test(base)) {
+    const hit = after.match(/https?:\/\/cloud\d+\.hotelflow\.com\.br/);
+    base = hit?.[0] || process.env.HF_HOST || "https://cloud41.hotelflow.com.br";
+  }
+  console.log(`[central] HotelFlow: login ok, terminou em ${new URL(url).host}, usando ${base}`);
+  return { jar, base };
 }
 
 type Raw = { booking_number: string; start_date: string; end_date: string; creation_date: string; pax: number; customer_temp: string; customer_email: string | null;
@@ -66,7 +73,7 @@ export async function syncHotelflow(pousada: "cordel" | "praia") {
     for (let page = 1; page <= 30; page++) {
       const url = `${base}/api/v1/booking_list_report/?filter_status=${code}&date_type=start_date&start_date=${d(-60)}&end_date=${d(365)}&paginate=true&type=&page=${page}`;
       const { res } = await go(jar, url, { headers: { accept: "application/json", "x-requested-with": "XMLHttpRequest" } });
-      if (!res.ok) throw new Error(`HotelFlow respondeu ${res.status} no relatório`);
+      if (!res.ok) throw new Error(`HotelFlow respondeu ${res.status} no relatório (${new URL(url).host})`);
       const j = await res.json() as { reservation_list: Raw[]; total_pages?: number };
       for (const b of j.reservation_list || []) {
         if (!b.booking_number) continue;
