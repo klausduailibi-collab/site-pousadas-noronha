@@ -4,7 +4,8 @@ type Room = {
   id: string;
   img: string;
   gallery: string[];
-  priceFrom: number;
+  pousada: "cordel" | "praia";
+  priceFrom?: number;
   name: Record<Lang, string>;
   text: Record<Lang, string>;
   guests: Record<Lang, string>;
@@ -17,6 +18,7 @@ export const ROOMS: Room[] = [
     id: "casinha",
     img: "casinha-1",
     gallery: ["casinha-2", "casinha-3", "casinha-4", "casinha-5", "casinha-6"],
+    pousada: "cordel",
     priceFrom: 550,
     name: { pt: "Casinha Estrela Cordel", en: "Estrela Cordel House", es: "Casinha Estrela Cordel" },
     text: {
@@ -32,6 +34,7 @@ export const ROOMS: Room[] = [
     id: "dpl",
     img: "suite-standard-dpl-1",
     gallery: ["suite-standard-dpl-2", "suite-standard-dpl-3", "suite-standard-dpl-4"],
+    pousada: "cordel",
     priceFrom: 440,
     name: { pt: "Suíte Standard DPL", en: "Standard Suite DPL", es: "Suite Estándar DPL" },
     text: {
@@ -47,6 +50,7 @@ export const ROOMS: Room[] = [
     id: "t",
     img: "suite-standard-t-1",
     gallery: ["suite-standard-t-2", "suite-standard-t-3", "suite-standard-t-4"],
+    pousada: "cordel",
     priceFrom: 440,
     name: { pt: "Suíte Standard T", en: "Standard Suite T", es: "Suite Estándar T" },
     text: {
@@ -74,6 +78,74 @@ export const GALLERY: { img: string; alt: string }[] = [
   { img: "galeria-1", alt: "Toalhas bordadas com o nome Estrela Cordel" },
 ];
 
+const PRAIA_COMMON = {
+  pt: ["Ar-condicionado", "Frigobar", "TV de tela plana", "Wi-Fi", "Banheiro privativo"],
+  en: ["Air conditioning", "Minibar", "Flat-screen TV", "Wi-Fi", "Private bathroom"],
+  es: ["Aire acondicionado", "Frigobar", "TV de pantalla plana", "Wi-Fi", "Baño privado"],
+};
+
+export const PRAIA_ROOMS: Room[] = [
+  {
+    id: "praia-duplo",
+    pousada: "praia",
+    img: "praia-quarto-duplo-01",
+    gallery: ["praia-quarto-duplo-02", "praia-quarto-duplo-03"],
+    name: { pt: "Quarto Duplo", en: "Double Room", es: "Habitación Doble" },
+    text: {
+      pt: "Quarto de 25 m² com cama de casal e banheiro privativo com chuveiro e box separado. Tem guarda-roupa, travesseiros sem penas, toalhas e amenidades de banho.",
+      en: "A 25 m² room with a double bed and a private bathroom with a separate shower stall. Wardrobe, feather-free pillows, towels and toiletries included.",
+      es: "Habitación de 25 m² con cama doble y baño privado con ducha y mampara. Tiene armario, almohadas sin plumas, toallas y artículos de baño.",
+    },
+    guests: { pt: "Até 2 pessoas", en: "Up to 2 guests", es: "Hasta 2 personas" },
+    beds: { pt: ["1 cama de casal"], en: ["1 double bed"], es: ["1 cama doble"] },
+    extras: PRAIA_COMMON,
+  },
+  {
+    id: "praia-triplo",
+    pousada: "praia",
+    img: "praia-quarto-triplo-01",
+    gallery: ["praia-quarto-triplo-02", "praia-quarto-triplo-03", "praia-quarto-triplo-04", "praia-quarto-triplo-05", "praia-quarto-triplo-06"],
+    name: { pt: "Quarto Triplo", en: "Triple Room", es: "Habitación Triple" },
+    text: {
+      pt: "Quarto de 45 m² com uma cama de casal e uma de solteiro, para amigos ou famílias pequenas. Banheiro privativo com chuveiro e box separado.",
+      en: "A 45 m² room with one double and one single bed, for friends or small families. Private bathroom with a separate shower stall.",
+      es: "Habitación de 45 m² con una cama doble y una individual, para amigos o familias pequeñas. Baño privado con ducha y mampara.",
+    },
+    guests: { pt: "Até 3 pessoas", en: "Up to 3 guests", es: "Hasta 3 personas" },
+    beds: { pt: ["1 cama de casal", "1 cama de solteiro"], en: ["1 double bed", "1 single bed"], es: ["1 cama doble", "1 cama individual"] },
+    extras: PRAIA_COMMON,
+  },
+  {
+    id: "praia-quadruplo",
+    pousada: "praia",
+    img: "praia-quarto-quadruplo-01",
+    gallery: ["praia-quarto-quadruplo-02", "praia-quarto-quadruplo-03", "praia-quarto-quadruplo-04"],
+    name: { pt: "Quarto Quádruplo", en: "Quadruple Room", es: "Habitación Cuádruple" },
+    text: {
+      pt: "Quarto de 45 m² para até quatro hóspedes, bom para famílias. Banheiro privativo com chuveiro e box separado.",
+      en: "A 45 m² room for up to four guests, good for families. Private bathroom with a separate shower stall.",
+      es: "Habitación de 45 m² para hasta cuatro huéspedes, buena para familias. Baño privado con ducha y mampara.",
+    },
+    guests: { pt: "Até 4 pessoas", en: "Up to 4 guests", es: "Hasta 4 personas" },
+    beds: { pt: ["1 cama de casal"], en: ["1 double bed"], es: ["1 cama doble"] },
+    extras: PRAIA_COMMON,
+  },
+];
+
+export const PRAIA_GALLERY: { img: string; alt: string }[] = [
+  { img: "praia-mesa-externa-com-sofa-ambiente-verde", alt: "Quintal da Pousada Estrela Praia com sofá, mesa e jardim" },
+  { img: "praia-caminho-entrada", alt: "Caminho de madeira pelo gramado na entrada da Pousada Estrela Praia" },
+  { img: "praia-area-descanso", alt: "Varanda coberta da Pousada Estrela Praia com sofás e rede" },
+  { img: "praia-area-descanso-2", alt: "Área de descanso da Pousada Estrela Praia" },
+  { img: "praia-area-descanso-3", alt: "Área de descanso da Pousada Estrela Praia, outra vista" },
+  { img: "praia-mesa-externa-ambiente-verde-area-praia", alt: "Mesa comunitária de madeira com cadeiras coloridas no quintal" },
+  { img: "praia-mesa-externa-ambiente-verde-area-gourmet", alt: "Área gourmet com mesa externa e jardim" },
+  { img: "praia-cafe-da-manha", alt: "Bancada do café da manhã da Pousada Estrela Praia, com pães, frios e cereais" },
+  { img: "praia-cafe-da-manha-2", alt: "Café da manhã da Pousada Estrela Praia" },
+  { img: "praia-cafe-da-manha-3", alt: "Mesa do café da manhã" },
+  { img: "praia-cafe-da-manha-4", alt: "Café da manhã da Pousada Estrela Praia, outra vista" },
+];
+
 export const T = {
   pt: {
     htmlLang: "pt-BR",
@@ -86,7 +158,7 @@ export const T = {
     heroCta: "Ver disponibilidade",
     twoTitle: "Escolha onde ficar",
     cordelBlurb: "Na Vila dos Trinta, perto da Vila dos Remédios e das praias do Cachorro e do Meio. Suítes e uma casinha para famílias, com café da manhã feito na hora.",
-    praiaBlurb: "Na Estrada da Alamoa, perto da Praia da Conceição. Para quem quer ir e voltar da praia a pé.",
+    praiaBlurb: "A 20 passos da Praia da Conceição, na Vila da Vacaria. Quartos de 25 a 45 m², quintal com vista para o mar e café da manhã bufê.",
     seeRooms: "Ver acomodações",
     seePraia: "Conhecer a Estrela Praia",
     directTitle: "Reserve direto e pague menos",
@@ -118,8 +190,11 @@ export const T = {
     footerTag: "A sua casa em Fernando de Noronha.",
     rights: "Todos os direitos reservados.",
     praiaTitle: "Pousada Estrela Praia",
-    praiaIntro: "Na Estrada da Alamoa, a poucos passos da Praia da Conceição. Café da manhã incluso e Wi-Fi.",
-    praiaSoon: "Fotos e detalhes dos quartos da Estrela Praia chegam em breve. Enquanto isso, fale com a gente pelo WhatsApp ou veja a disponibilidade online.",
+    praiaIntro: "A 20 passos da Praia da Conceição, na Vila da Vacaria, junto à Estrada da Alamoa. Café da manhã bufê todos os dias, Wi-Fi e estacionamento.",
+    praiaWhere: "A Praia do Meio fica a 500 m, o Morro do Pico a 600 m e o aeroporto a 1,9 km. A Praia do Cachorro está a poucos minutos e o centro da vila, a uns 10 minutos a pé. A Baía do Sancho fica a cerca de 10 minutos de carro.",
+    praiaYard: "O quintal tem vista para o mar. É onde o dia começa, com o café da manhã, e onde ele termina, depois da praia.",
+    praiaRoomsTitle: "Quartos da Estrela Praia",
+    praiaGalleryTitle: "A pousada",
     postBack: "Todos os guias",
     postCta: "Vai para Noronha? Veja a disponibilidade nas nossas pousadas.",
   },
@@ -134,7 +209,7 @@ export const T = {
     heroCta: "Check availability",
     twoTitle: "Choose where to stay",
     cordelBlurb: "In Vila dos Trinta, close to Vila dos Remédios and to Cachorro and Meio beaches. Suites and a family house, with breakfast cooked to order.",
-    praiaBlurb: "On Estrada da Alamoa, near Conceição Beach. For those who want to walk to the beach.",
+    praiaBlurb: "Twenty steps from Conceição Beach, in Vila da Vacaria. Rooms from 25 to 45 m², a backyard with a sea view and a buffet breakfast.",
     seeRooms: "See rooms",
     seePraia: "Discover Estrela Praia",
     directTitle: "Book direct and pay less",
@@ -166,8 +241,11 @@ export const T = {
     footerTag: "Your home in Fernando de Noronha.",
     rights: "All rights reserved.",
     praiaTitle: "Pousada Estrela Praia",
-    praiaIntro: "On Estrada da Alamoa, a short walk from Conceição Beach. Breakfast and Wi-Fi included.",
-    praiaSoon: "Photos and room details for Estrela Praia are coming soon. Meanwhile, message us on WhatsApp or check availability online.",
+    praiaIntro: "Twenty steps from Conceição Beach, in Vila da Vacaria, off Estrada da Alamoa. Buffet breakfast every day, Wi-Fi and parking.",
+    praiaWhere: "Praia do Meio is 500 m away, Morro do Pico 600 m and the airport 1.9 km. Praia do Cachorro is a few minutes away and the village centre about a 10-minute walk. Sancho Bay is around 10 minutes by car.",
+    praiaYard: "The backyard looks out to the sea. It is where the day starts, with breakfast, and where it ends, after the beach.",
+    praiaRoomsTitle: "Rooms at Estrela Praia",
+    praiaGalleryTitle: "The guesthouse",
     postBack: "All guides",
     postCta: "Heading to Noronha? Check availability at our guesthouses.",
   },
@@ -182,7 +260,7 @@ export const T = {
     heroCta: "Ver disponibilidad",
     twoTitle: "Elige dónde quedarte",
     cordelBlurb: "En Vila dos Trinta, cerca de Vila dos Remédios y de las playas do Cachorro y do Meio. Suites y una casita para familias, con desayuno hecho al momento.",
-    praiaBlurb: "En la Estrada da Alamoa, cerca de la Playa de Conceição. Para quien quiere ir y volver de la playa a pie.",
+    praiaBlurb: "A 20 pasos de la Playa de Conceição, en Vila da Vacaria. Habitaciones de 25 a 45 m², patio con vista al mar y desayuno bufé.",
     seeRooms: "Ver alojamientos",
     seePraia: "Conocer Estrela Praia",
     directTitle: "Reserva directo y paga menos",
@@ -214,8 +292,11 @@ export const T = {
     footerTag: "Tu casa en Fernando de Noronha.",
     rights: "Todos los derechos reservados.",
     praiaTitle: "Pousada Estrela Praia",
-    praiaIntro: "En la Estrada da Alamoa, a pocos pasos de la Playa de Conceição. Desayuno incluido y Wi-Fi.",
-    praiaSoon: "Pronto tendremos fotos y detalles de las habitaciones de Estrela Praia. Mientras tanto, escríbenos por WhatsApp o mira la disponibilidad online.",
+    praiaIntro: "A 20 pasos de la Playa de Conceição, en Vila da Vacaria, junto a la Estrada da Alamoa. Desayuno bufé todos los días, Wi-Fi y estacionamiento.",
+    praiaWhere: "La Praia do Meio está a 500 m, el Morro do Pico a 600 m y el aeropuerto a 1,9 km. La Praia do Cachorro queda a pocos minutos y el centro de la villa, a unos 10 minutos a pie. La Baía do Sancho está a unos 10 minutos en coche.",
+    praiaYard: "El patio tiene vista al mar. Es donde empieza el día, con el desayuno, y donde termina, después de la playa.",
+    praiaRoomsTitle: "Habitaciones de Estrela Praia",
+    praiaGalleryTitle: "La posada",
     postBack: "Todas las guías",
     postCta: "¿Vas a Noronha? Mira la disponibilidad en nuestras posadas.",
   },

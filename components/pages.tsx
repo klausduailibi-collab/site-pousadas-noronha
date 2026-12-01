@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/site";
 import { POUSADAS, SITE_URL, whatsappUrl } from "@/lib/site";
-import { ROOMS, GALLERY, T } from "@/lib/i18n";
+import { ROOMS, GALLERY, PRAIA_ROOMS, PRAIA_GALLERY, T } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
 import { Header, Footer, Pic, CordelBand, RoomCard } from "./ui";
 import BookButton from "./BookButton";
@@ -52,7 +52,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
             </article>
             <article className="pousada">
-              <Pic name="destino-1" alt="Morro do Pico e a Praia da Conceição vistos do alto" sizes="(max-width: 800px) 100vw, 50vw" />
+              <Pic name="praia-mesa-externa-com-sofa-ambiente-verde" alt="Quintal da Pousada Estrela Praia com sofá, mesa e jardim" sizes="(max-width: 800px) 100vw, 50vw" />
               <h3>{POUSADAS.praia.name}</h3>
               <p>{t.praiaBlurb}</p>
               <div className="row">
@@ -148,14 +148,46 @@ export function PraiaPage({ lang }: { lang: Lang }) {
   return (
     <>
       <Header lang={lang} path={lang === "pt" ? "/estrela-praia/" : `/${lang}/estrela-praia/`} />
-      <main className="wrap section">
-        <h1 className="h1">{t.praiaTitle}</h1>
-        <p className="lead">{t.praiaIntro}</p>
-        <p>{t.praiaSoon}</p>
-        <div className="row">
-          <BookButton lang={lang} pousada="praia" className="btn">{t.book}</BookButton>
-          <a className="btn btn-ghost" href={POUSADAS.praia.mapsUrl} target="_blank" rel="noopener">{t.directions}</a>
-        </div>
+      <main>
+        <section className="hero">
+          <Pic name="praia-hero" alt="Pôr do sol na praia em Fernando de Noronha, com o morro em silhueta" priority className="hero-img" />
+          <div className="hero-card">
+            <h1>{t.praiaTitle}</h1>
+            <p>{t.praiaIntro}</p>
+            <BookButton lang={lang} pousada="praia" className="btn">{t.book}</BookButton>
+          </div>
+        </section>
+        <CordelBand />
+
+        <section className="wrap section split">
+          <Pic name="praia-caminho-entrada" alt="Caminho de madeira pelo gramado na entrada da Pousada Estrela Praia" sizes="(max-width: 800px) 100vw, 50vw" />
+          <div>
+            <h2 className="h2">{t.whereTitle}</h2>
+            <p className="lead">{t.praiaWhere}</p>
+            <p>{t.praiaYard}</p>
+            <p>{POUSADAS.praia.address}</p>
+            <a className="btn btn-ghost" href={POUSADAS.praia.mapsUrl} target="_blank" rel="noopener">{t.directions}</a>
+          </div>
+        </section>
+
+        <section className="wrap section">
+          <h2 className="h2">{t.praiaRoomsTitle}</h2>
+          {PRAIA_ROOMS.map((r) => (
+            <section key={r.id} className="room-full">
+              <RoomCard lang={lang} room={r} />
+              <div className="thumbs">
+                {r.gallery.map((g) => <Pic key={g} name={g} alt={r.name[lang]} sizes="(max-width: 800px) 50vw, 25vw" />)}
+              </div>
+            </section>
+          ))}
+        </section>
+
+        <section className="wrap section">
+          <h2 className="h2">{t.praiaGalleryTitle}</h2>
+          <div className="gallery">
+            {PRAIA_GALLERY.map((g) => <Pic key={g.img} name={g.img} alt={g.alt} sizes="(max-width: 800px) 100vw, 50vw" />)}
+          </div>
+        </section>
       </main>
       <Footer lang={lang} />
     </>

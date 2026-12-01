@@ -16,6 +16,7 @@ body {
   font-family: var(--f-body), system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6;
 }
 img { max-width: 100%; height: auto; display: block; }
+.gallery img, .thumbs img, .room img, .split img, .pousada img { width: 100%; }
 a { color: var(--mar); }
 :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 2px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }

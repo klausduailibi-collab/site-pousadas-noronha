@@ -114,8 +114,8 @@ export function RoomCard({ lang, room }: { lang: Lang; room: (typeof import("@/l
           {room.extras[lang].map((b) => <li key={b}>{b}</li>)}
         </ul>
         <div className="room-foot">
-          <p className="price"><span>{t.from}</span> <strong>R$ {room.priceFrom}</strong> <span>{t.perNight}</span></p>
-          <BookButton lang={lang} pousada="cordel" className="btn btn-small">{t.book}</BookButton>
+          {room.priceFrom ? <p className="price"><span>{t.from}</span> <strong>R$ {room.priceFrom}</strong> <span>{t.perNight}</span></p> : <span />}
+          <BookButton lang={lang} pousada={room.pousada} className="btn btn-small">{t.book}</BookButton>
         </div>
       </div>
     </article>
