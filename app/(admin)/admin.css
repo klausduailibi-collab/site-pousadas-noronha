@@ -70,3 +70,4 @@ details.card summary { cursor: pointer; }
 .oc.full { background: var(--mar); color: #fff; } .oc.high { background: #5d8c94; color: #fff; } .oc.mid { background: #d9e6e5; } .oc.zero { color: #b5b3ab; }
 .k { display: inline-block; width: 12px; height: 12px; margin-left: 10px; vertical-align: middle; } .k.full { background: var(--mar); } .k.high { background: #5d8c94; } .k.mid { background: #d9e6e5; } .k.zero { border: 1px solid var(--line); }
 .pad { padding: 0 20px 16px; } .steps { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
