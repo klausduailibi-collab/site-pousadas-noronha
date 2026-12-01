@@ -126,3 +126,15 @@ export async function importAction(_: unknown, f: FormData) {
     return { error: e instanceof Error ? e.message : "Não consegui ler o arquivo." };
   }
 }
+
+export async function sendSummaryAction() {
+  await requireUser();
+  const { buildSummary } = await import("@/lib/summary");
+  const { sendMail } = await import("@/lib/mail");
+  let err = "";
+  try {
+    const sm = await buildSummary((process.env.CENTRAL_URL || "https://site-pousadas-noronha-production.up.railway.app").replace(/\/$/, ""));
+    await sendMail(sm.subject, sm.html);
+  } catch (e) { err = e instanceof Error ? e.message.slice(0, 120) : "erro"; }
+  redirect(err ? `/admin/resumo/?err=${encodeURIComponent(err)}` : "/admin/resumo/?ok=1");
+}
