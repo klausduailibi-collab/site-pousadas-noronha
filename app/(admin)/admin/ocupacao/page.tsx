@@ -5,6 +5,7 @@ import { brl, dt, dtt, POUSADA_NAME } from "@/lib/admin-data";
 import { occupancy } from "@/lib/hotelflow";
 import Shell from "@/components/admin/Shell";
 import ImportForm from "@/components/admin/ImportForm";
+import { syncNowAction } from "../actions";
 
 type Stay = { id: number; pousada: string; ref: string; status: string; guest: string; people: number | null; room: string; agency: string; checkin: Date; checkout: Date; total: string | null; balance: string | null };
 const ACTIVE = "lower(status) not similar to '%(cancel|no show|exclu)%'";
@@ -12,6 +13,7 @@ const wd = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("pt-B
 
 export default async function Ocupacao() {
   const user = await requireUser();
+  const sync = await q<{ value: string }>("select value from settings where key='hf_last_sync'");
   const [occ, arrivals, agencies, carteira, last] = await Promise.all([
     occupancy(30),
     q<Stay>(`select * from stays where ${ACTIVE} and checkin >= (now() at time zone 'America/Sao_Paulo')::date order by checkin, pousada limit 12`),
@@ -29,7 +31,11 @@ export default async function Ocupacao() {
 
   return (
     <Shell user={user} active="/admin/ocupacao/">
-      <h1>Ocupação</h1>
+      <div className="head">
+        <h1>Ocupação</h1>
+        {(process.env.HF_CORDEL_USER || process.env.HF_PRAIA_USER) && <form action={syncNowAction}><button className="b ghost">Sincronizar com o HotelFlow agora</button></form>}
+      </div>
+      {sync[0] && <p className="mut">Última sincronização automática: {sync[0].value.replace(/^(\S+) ·/, (_, d) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) + " ·")}</p>}
       {!hasData && <div className="card empty"><p>Ainda não há dados do HotelFlow. Importe o relatório de Estadias logo abaixo para ver a ocupação dos próximos 30 dias, as chegadas e o faturamento em carteira.</p></div>}
       {hasData && (
         <>

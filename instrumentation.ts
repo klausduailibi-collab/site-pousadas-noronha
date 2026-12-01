@@ -28,6 +28,15 @@ export async function register() {
       }
     };
     setInterval(tick, 10 * 60_000);
+
+    // HotelFlow: sincroniza na subida e depois a cada 2 horas.
+    const hf = async () => {
+      if (!process.env.HF_CORDEL_USER && !process.env.HF_PRAIA_USER) return;
+      try { const { syncAll } = await import("./lib/hotelflow-sync"); console.log("[central] HotelFlow:", await syncAll()); }
+      catch (e) { console.error("[central] Falha na sincronização do HotelFlow:", e); }
+    };
+    setTimeout(hf, 60_000);
+    setInterval(hf, 2 * 60 * 60_000);
     setTimeout(tick, 30_000);
   } catch (e) {
     console.error("[central] Falha ao preparar o banco:", e);

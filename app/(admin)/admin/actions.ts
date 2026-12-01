@@ -138,3 +138,11 @@ export async function sendSummaryAction() {
   } catch (e) { err = e instanceof Error ? e.message.slice(0, 120) : "erro"; }
   redirect(err ? `/admin/resumo/?err=${encodeURIComponent(err)}` : "/admin/resumo/?ok=1");
 }
+
+export async function syncNowAction() {
+  await requireUser();
+  const { syncAll } = await import("@/lib/hotelflow-sync");
+  await syncAll();
+  revalidatePath("/admin/ocupacao/");
+  redirect("/admin/ocupacao/?sync=1");
+}
