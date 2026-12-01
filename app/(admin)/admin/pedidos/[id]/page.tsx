@@ -25,6 +25,12 @@ export default async function Pedido({ params, searchParams }: { params: Promise
       {sp.ok && <p className="ok" role="status">Alterações salvas.</p>}
       <p className="mut">Recebido em {dtt(l.created_at)} · canal {l.channel}{l.page ? ` · página ${l.page}` : ""}{l.utm_campaign ? ` · campanha ${l.utm_campaign}` : ""}{l.referrer ? ` · veio de ${l.referrer}` : ""}</p>
       <LeadForm lead={l} />
+      {l.message && (
+        <section className="card">
+          <h2>{l.channel === "ia" ? "Conversa com a IA do site" : "Mensagem"}</h2>
+          <pre className="transcript">{l.message}</pre>
+        </section>
+      )}
       <form action={deleteLeadAction} className="danger">
         <input type="hidden" name="id" value={l.id} />
         <button className="lnk">Excluir este pedido</button>

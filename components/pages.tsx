@@ -173,6 +173,8 @@ export function PraiaPage({ lang }: { lang: Lang }) {
             <p className="lead">{t.praiaWhere}</p>
             <p>{t.praiaYard}</p>
             <p>{POUSADAS.praia.address}</p>
+            <h3 className="info-t">{t.praiaInfoTitle}</h3>
+            <ul className="info">{t.praiaInfo.map((x) => <li key={x}>{x}</li>)}</ul>
             <a className="btn btn-ghost" href={POUSADAS.praia.mapsUrl} target="_blank" rel="noopener">{t.directions}</a>
           </div>
         </section>

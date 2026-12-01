@@ -72,6 +72,16 @@ create table if not exists events (
   utm_campaign text not null default '',
   referrer text not null default ''
 );
+create table if not exists chats (
+  id text primary key,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  lang text not null default 'pt',
+  page text not null default '',
+  source text not null default '',
+  messages jsonb not null default '[]',
+  lead_id int
+);
 create index if not exists events_created on events (created_at desc);
 `;
 

@@ -189,3 +189,31 @@ button.book-opt { font: inherit; text-align: left; cursor: pointer; width: 100%;
 @media (max-width: 480px) { .book-in { padding: 24px 20px; gap: 14px; } .book-in h2 { font-size: 1.6rem; } }
 .book-dialog { max-height: calc(100dvh - 24px); overflow-y: auto; }
 .book-dialog { text-shadow: none; }
+
+/* WhatsApp flutuante e assistente */
+.float { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: grid; justify-items: end; gap: 12px; }
+.float-btns { display: flex; gap: 10px; align-items: center; }
+.fb { border: 0; cursor: pointer; text-decoration: none; box-shadow: 0 8px 24px rgba(10,25,28,.22); }
+.fb-wa { width: 56px; height: 56px; border-radius: 50%; background: #1f8f5a; color: #fff; display: grid; place-items: center; }
+.fb-wa:hover { background: #18774a; }
+.fb-ask { font: 500 .98rem var(--f-body), sans-serif; background: var(--branco); color: var(--mar); padding: 13px 18px; border-radius: 28px; border: 1px solid var(--linha); }
+.chat { width: min(380px, calc(100vw - 36px)); height: min(560px, calc(100dvh - 120px)); background: var(--branco); border-radius: 6px; box-shadow: 0 24px 64px rgba(10,25,28,.3); display: grid; grid-template-rows: auto 1fr auto auto; overflow: hidden; }
+.chat header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--mar); color: #fff; }
+.chat header strong { font: 500 1.15rem var(--f-display), serif; }
+.chat header button { background: none; border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.chat-log { overflow-y: auto; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.m { margin: 0; padding: 10px 13px; border-radius: 10px; max-width: 86%; font-size: .98rem; line-height: 1.45; white-space: pre-wrap; }
+.m-a { background: var(--cal); justify-self: start; }
+.m-u { background: var(--mar); color: #fff; justify-self: end; }
+.m-wait { display: flex; gap: 4px; } .m-wait span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.m-wait span:nth-child(2) { animation-delay: .2s; } .m-wait span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 50% { opacity: .25; } }
+.chat-go { justify-self: start; background: #1f8f5a; color: #fff; text-decoration: none; padding: 11px 14px; border-radius: 6px; font-weight: 500; }
+.chat-in { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--linha); }
+.chat-in input { flex: 1; font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 4px; }
+.chat-in button { font: 500 .95rem var(--f-body), sans-serif; background: var(--mar); color: #fff; border: 0; border-radius: 4px; padding: 0 14px; cursor: pointer; }
+.chat-note { margin: 0; padding: 0 14px 10px; font-size: .78rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .m-wait span { animation: none; } }
+.info-t { font-size: 1.25rem; margin: 28px 0 8px; }
+.info { margin: 0 0 24px; padding-left: 1.1em; color: #3a403f; }
+.info li { margin: 2px 0; }

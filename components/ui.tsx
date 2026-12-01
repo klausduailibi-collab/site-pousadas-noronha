@@ -3,6 +3,7 @@ import type { Lang } from "@/lib/site";
 import { POUSADAS, langPrefix } from "@/lib/site";
 import { T } from "@/lib/i18n";
 import BookButton from "./BookButton";
+import SiteWidgets from "./SiteWidgets";
 
 export function Pic({ name, alt, sizes = "100vw", priority = false, className }: { name: string; alt: string; sizes?: string; priority?: boolean; className?: string }) {
   return (
@@ -96,6 +97,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </div>
         ))}
       </div>
+      <SiteWidgets lang={lang} />
     </footer>
   );
 }
