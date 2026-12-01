@@ -82,6 +82,32 @@ create table if not exists chats (
   messages jsonb not null default '[]',
   lead_id int
 );
+create table if not exists stays (
+  id serial primary key,
+  pousada text not null,
+  ref text not null,
+  status text not null default '',
+  guest text not null default '',
+  email text not null default '',
+  people int,
+  room text not null default '',
+  agency text not null default '',
+  company text not null default '',
+  external_ref text not null default '',
+  checkin date,
+  checkout date,
+  booked_at date,
+  nights int,
+  total numeric(12,2),
+  paid numeric(12,2),
+  balance numeric(12,2),
+  imported_at timestamptz not null default now(),
+  unique (pousada, ref)
+);
+create table if not exists imports (
+  id serial primary key, created_at timestamptz not null default now(), pousada text not null, filename text not null default '',
+  rows_read int not null default 0, rows_saved int not null default 0, leads_matched int not null default 0, user_email text not null default ''
+);
 create index if not exists events_created on events (created_at desc);
 `;
 
@@ -111,6 +137,9 @@ export function classifySource(utmSource: string, referrer: string): string {
   if (/wa\.me|whatsapp/.test(r)) return "WhatsApp";
   return "Outros sites";
 }
+
+/** Quartos de cada pousada no HotelFlow (base do cálculo de ocupação). */
+export const ROOM_COUNT: Record<string, number> = { cordel: 9, praia: 5 };
 
 export const STATUSES = [
   { id: "novo", label: "Novo" },

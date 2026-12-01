@@ -109,12 +109,12 @@ export const PRAIA_ROOMS: Room[] = [
     gallery: ["praia-quarto-triplo-02", "praia-quarto-triplo-03", "praia-quarto-triplo-04", "praia-quarto-triplo-05", "praia-quarto-triplo-06"],
     name: { pt: "Quarto Triplo", en: "Triple Room", es: "Habitación Triple" },
     text: {
-      pt: "Quarto de 45 m² com uma cama de casal e uma de solteiro, para amigos ou famílias pequenas. Banheiro privativo com chuveiro e box separado.",
+      pt: "Quarto de 45 m² com cama de casal e de solteiro (ou três de solteiro), para amigos ou famílias pequenas. Banheiro privativo com chuveiro e box separado.",
       en: "A 45 m² room with one double and one single bed, for friends or small families. Private bathroom with a separate shower stall.",
       es: "Habitación de 45 m² con una cama doble y una individual, para amigos o familias pequeñas. Baño privado con ducha y mampara.",
     },
     guests: { pt: "Até 3 pessoas", en: "Up to 3 guests", es: "Hasta 3 personas" },
-    beds: { pt: ["1 cama de casal", "1 cama de solteiro"], en: ["1 double bed", "1 single bed"], es: ["1 cama doble", "1 cama individual"] },
+    beds: { pt: ["1 cama de casal e 1 de solteiro", "ou 3 camas de solteiro"], en: ["1 double and 1 single bed", "or 3 single beds"], es: ["1 cama doble y 1 individual", "o 3 camas individuales"] },
     extras: PRAIA_COMMON,
   },
   {
@@ -130,7 +130,7 @@ export const PRAIA_ROOMS: Room[] = [
       es: "Habitación de 45 m² para hasta cuatro huéspedes, buena para familias. Baño privado con ducha y mampara.",
     },
     guests: { pt: "Até 4 pessoas", en: "Up to 4 guests", es: "Hasta 4 personas" },
-    beds: { pt: ["1 cama de casal"], en: ["1 double bed"], es: ["1 cama doble"] },
+    beds: { pt: ["1 cama de casal e 2 de solteiro", "ou 4 camas de solteiro"], en: ["1 double and 2 single beds", "or 4 single beds"], es: ["1 cama doble y 2 individuales", "o 4 camas individuales"] },
     extras: PRAIA_COMMON,
   },
 ];

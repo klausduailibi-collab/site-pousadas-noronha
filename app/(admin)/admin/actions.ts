@@ -110,3 +110,19 @@ export async function deleteLeadAction(f: FormData) {
   await q("delete from leads where id=$1", [Number(f.get("id"))]);
   redirect("/admin/pedidos/");
 }
+
+export async function importAction(_: unknown, f: FormData) {
+  const u = await requireUser();
+  const file = f.get("file");
+  const pousada = s(f, "pousada") === "praia" ? "praia" : "cordel";
+  if (!(file instanceof File) || file.size === 0) return { error: "Escolha o arquivo exportado do HotelFlow." };
+  if (file.size > 9_000_000) return { error: "Arquivo grande demais (máximo 9 MB)." };
+  try {
+    const { importHotelflow } = await import("@/lib/hotelflow");
+    const r = await importHotelflow(Buffer.from(await file.arrayBuffer()), pousada, file.name, u.email);
+    revalidatePath("/admin/ocupacao/");
+    return { ok: `${r.saved} estadias atualizadas da ${pousada === "praia" ? "Estrela Praia" : "Estrela Cordel"}. ${r.matched} pedido(s) do CRM confirmados como reserva.`, warn: r.missing.length ? `Colunas que faltaram no arquivo: ${r.missing.map((m) => ({ guest: "Cliente", room: "Apartamento", agency: "Agência", total: "Total" } as Record<string, string>)[m]).join(", ")}. Marque-as em “Mostrar colunas” na próxima exportação.` : "" };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Não consegui ler o arquivo." };
+  }
+}

@@ -5,6 +5,7 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  experimental: { serverActions: { bodySizeLimit: "10mb" } },
   async redirects() {
     const r = [
       { source: "/en/blog/", destination: "/blog/", permanent: true },

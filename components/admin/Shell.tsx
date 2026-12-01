@@ -4,6 +4,7 @@ import { logoutAction } from "@/app/(admin)/admin/actions";
 
 const NAV = [
   { href: "/admin/", label: "Painel" },
+  { href: "/admin/ocupacao/", label: "Ocupação" },
   { href: "/admin/pedidos/", label: "Pedidos e hóspedes" },
   { href: "/admin/conversas/", label: "Conversas da IA" },
   { href: "/admin/equipe/", label: "Equipe" },
