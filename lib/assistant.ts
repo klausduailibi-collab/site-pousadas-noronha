@@ -50,6 +50,35 @@ CANAIS
 
 export type ChatMsg = { role: "user" | "assistant"; text: string };
 
+/** Usa o Claude (Anthropic) quando ANTHROPIC_API_KEY existe; senão, o Gemini. */
+export const aiEnabled = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.GEMINI_API_KEY);
+
+export async function askAI(messages: ChatMsg[], today: string): Promise<string> {
+  return process.env.ANTHROPIC_API_KEY ? askClaude(messages, today) : askGemini(messages, today);
+}
+
+export async function askClaude(messages: ChatMsg[], today: string): Promise<string> {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error("ANTHROPIC_API_KEY ausente");
+  // A API exige que a conversa comece pelo hóspede.
+  const msgs = messages.slice(messages.findIndex((m) => m.role === "user"));
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({
+      model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
+      max_tokens: 600,
+      temperature: 0.4,
+      system: systemPrompt(today),
+      messages: msgs.map((m) => ({ role: m.role, content: m.text })),
+    }),
+    signal: AbortSignal.timeout(25000),
+  });
+  if (!res.ok) throw new Error(`Claude ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const data = await res.json();
+  return (data?.content ?? []).map((p: { type?: string; text?: string }) => (p.type === "text" ? p.text || "" : "")).join("").trim();
+}
+
 export async function askGemini(messages: ChatMsg[], today: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY ausente");

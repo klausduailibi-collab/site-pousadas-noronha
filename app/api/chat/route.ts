@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { hasDb, q } from "@/lib/db";
 import { attribution, dateOf, ipOf, rateLimited, str } from "@/lib/intake";
-import { askGemini, extractPedido, type ChatMsg } from "@/lib/assistant";
+import { aiEnabled, askAI, extractPedido, type ChatMsg } from "@/lib/assistant";
 
 export const dynamic = "force-dynamic";
 
-const enabled = () => Boolean(process.env.GEMINI_API_KEY);
+const enabled = aiEnabled;
 
 export async function GET() {
   return Response.json({ enabled: enabled() });
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const today = new Date().toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "long", year: "numeric" });
   let answer: string;
   try {
-    answer = await askGemini(messages, today);
+    answer = await askAI(messages, today);
   } catch (e) {
     console.error("[chat]", e);
     return Response.json({ ok: false, error: "ai" }, { status: 502 });
